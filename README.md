@@ -1,11 +1,19 @@
 <!-- <div align="center"><a href="https://github.com/Safouene1/support-palestine-banner/blob/master/Markdown-pages/Support.md"><img src="https://raw.githubusercontent.com/Safouene1/support-palestine-banner/master/banner-support.svg" alt="Support Palestine" style="width: 100%;"></a></div> -->
 <!-- Banner temporarily removed for reasons, will re-enable or replace shortly -->
 
-# ![Obtainium Icon](./assets/graphics/icon_small.png) Obtainium
+# ![Obtainium Icon](./assets/graphics/icon_small.png) UIxdev Obtainium X
 
-Get Android app updates straight from the source.
+Get Android app updates straight from the source — UIxdev edition.
 
 Obtainium allows you to install and update apps directly from their releases pages, and receive notifications when new releases are made available.
+
+## UIxdev edition
+
+- Display name: **Obtainium X**
+- Android application ID: `com.uixdev.obtainiumx`
+- Android Gradle namespace: `dev.imranr.obtainium` (kept unchanged for compatibility with native Kotlin and Flutter platform-channel code)
+- Upstream: [ImranR98/Obtainium](https://github.com/ImranR98/Obtainium)
+- This fork is independently installable alongside upstream Obtainium. Updates to this build must use the same UIxdev signing key each time.
 
 Learn More:
 - [Obtainium Wiki](https://wiki.obtainium.imranr.dev/) ([repository](https://github.com/ImranR98/Obtainium-Wiki))
@@ -63,7 +71,7 @@ Or, contribute some configurations to the website by creating a PR at [this repo
 
 [<img src="https://github.com/machiav3lli/oandbackupx/blob/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png"
     alt="Get it on GitHub"
-    height="80">](https://github.com/ImranR98/Obtainium/releases)
+    height="80">](https://github.com/Arma2472/Obtainium-X/releases)
 [<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
      alt="Get it on IzzyOnDroid"
      height="80">](https://apt.izzysoft.de/fdroid/index/apk/dev.imranr.obtainium)
@@ -77,15 +85,20 @@ Use the app `Downloader` with the code 4982362.
 
 ### Verification info
 
-- Package name: `dev.imranr.obtainium`
+- Package name: `com.uixdev.obtainiumx`
+- The upstream Obtainium signing-certificate fingerprint below does **not** apply to UIxdev Obtainium X. Obtain the UIxdev certificate fingerprint from the first release signed with your private UIxdev keystore.
 - SHA-256 hash of signing certificate:
   ```text
   B3:53:60:1F:6A:1D:5F:D6:60:3A:E2:F5:0B:E8:0C:F3:01:36:7B:86:B6:AB:8B:1F:66:24:3D:A9:6C:D5:73:62
   ```
-  - Note: The above signature is also valid for the F-Droid flavour of Obtainium, thanks to [reproducible builds](https://f-droid.org/docs/Reproducible_Builds/).
+  - Note: The upstream fingerprint does not verify UIxdev builds.
 - PGP Public Key (to verify APK hashes): [pgp-public-key.asc](pgp-public-key.asc)
   - Fingerprint: `8E27 EC48 A4FE 21C7 1055 E2E3 C4EB 2B69 C138 EBEA`
   - Also available via [GitHub](https://github.com/ImranR98.gpg) and [keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x8e27ec48a4fe21c71055e2e3c4eb2b69c138ebea)
+
+## Building UIxdev Obtainium X
+
+Run `flutter pub get` followed by `flutter build apk --flavor normal --debug`. For distributable release builds, configure a private keystore in `android/key.properties`; never commit the keystore or passwords. The GitHub Actions workflow **UIxdev Android build** creates a debug APK for testing.
 
 ## Contributing / Developing
 
